@@ -1,0 +1,43 @@
+<div class="container vh-100 d-flex justify-content-center align-items-center bg-light">
+    <div class="card shadow p-4" style="max-width: 400px; width: 100%;">
+        <h3 class="text-center mb-4">Iniciar Sesión</h3>
+
+        <form [formGroup]="loginForm" (ngSubmit)="onSubmit()">
+            <!-- Email -->
+            <div class="mb-3">
+                <label for="email" class="form-label">Correo Electrónico</label>
+                <input type="email" name="email" id="email" class="form-control" formControlName="email" placeholder="ejemplo@correo.com">
+                <div class="text-danger small" *ngIf="loginForm.get('email')?.touched && loginForm.get('email')?.invalid">
+                    <span *ngIf="loginForm.get('email')?.hasError('required')">El correo electrónico es requerido.</span>
+                    <span *ngIf="loginForm.get('email')?.hasError('email')">Ingrese un correo electrónico válido.</span>
+
+                </div>
+
+            </div>
+
+            <!-- Password -->
+            <div class="mb-3">
+                <label for="password" class="form-label">Contraseña</label>
+                <input type="password" id="password" class="form-control" formControlName="password" placeholder="******">
+                <div class="text-danger small" *ngIf="loginForm.get('password')?.touched && loginForm.get('password')?.invalid">
+                    <span *ngIf="loginForm.get('password')?.hasError('required')">La contraseña es requerida.</span>
+                    <span *ngIf="loginForm.get('password')?.hasError('minlength')">Mínimo 6 caracteres</span>
+
+                </div>
+            </div>
+
+            <!-- Error -->
+             <div class="alert alert-danger py-2" *ngIf="errorMessage">
+                {{ errorMessage }}
+             </div>
+
+             <!-- Botón -->
+              <button type="submit" class="btn btn-primary w-100" [disabled]="loginForm.invalid || isLoading">
+                <span *ngIf="isLoading" class="spinner-border spinner-border-sm me-2"></span>
+                Iniciar Sesión
+              </button>
+
+        </form>
+    </div>
+
+</div>

@@ -1,0 +1,41 @@
+<div class="container mt-4">
+  <h2>Clientes</h2>
+  <a class="btn btn-primary mb-3" routerLink="/clientes/crear">
+    <i class="bi bi-plus-circle"></i>Nuevo cliente</a
+  >
+
+  <table class="table table-striped" *ngIf="!cargando">
+    <thead class="table-dark">
+      <tr>
+        <th>ID</th>
+        <th>Nombre</th>
+        <th>Cedula</th>
+        <th>Telefono</th>
+        <th>Dirección</th>
+        <th>Cliente Final</th>
+        <th>Acciones</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let cliente of clientes">
+        <td>{{ cliente.clienteID }}</td>
+        <td>{{ cliente.nombre }}</td>
+        <td>{{ cliente.cedula }}</td>
+        <td>{{ cliente.telefono }}</td>
+        <td>{{ cliente.direccion }}</td>
+        <td>
+          <span class="badge bg-success" *ngIf="cliente.esConsumidorFinal">Sí</span>
+          <span class="badge bg-secondary" *ngIf="!cliente.esConsumidorFinal">No</span>
+        </td>
+        <td>
+          <a class="btn btn-sm btn-primary me-2" [routerLink]="['/clientes/editar', cliente.clienteID]">
+            <i class="bi bi-pencil-square"></i> Editar
+          </a>
+          <button class="btn btn-sm btn-danger" (click)="eliminarCliente(cliente.clienteID)">
+            <i class="bi bi-trash"></i> Eliminar
+          </button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>

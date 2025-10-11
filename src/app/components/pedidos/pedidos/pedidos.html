@@ -1,0 +1,55 @@
+<div class="container mt-4">
+  <h2>Pedidos</h2>
+
+  <div class="d-flex justify-content-end mb-3">
+    <a class="btn btn-success" routerLink="/pedidos/crear">
+      <i class="bi bi-plus-circle"></i> Crear Pedido
+    </a>
+  </div>
+
+  <div *ngIf="cargando" class="alert alert-info">Cargando...</div>
+
+  <table class="table table-striped align-middle" *ngIf="!cargando">
+    <thead class="table-dark">
+      <tr>
+        <th>ID</th>
+        <th>Fecha</th>
+        <th>Cliente</th>
+        <th class="text-end">SubTotal</th>
+        <th class="text-end">IVA</th>
+        <th class="text-end">Descuento</th>
+        <th class="text-end">Total</th>
+        <th>Forma Pago</th>
+        <th>Estado</th>
+        <th class="text-center">Acciones</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let p of pedidos">
+        <td>{{ p.pedidoId }}</td>
+        <td>{{ p.fecha | date:'short' }}</td>
+        <td>{{ p.clienteNombre }}</td>
+        <td class="text-end">{{ p.subTotal | number:'1.2-2' }}</td>
+        <td class="text-end">{{ p.iva | number:'1.2-2' }}</td>
+        <td class="text-end">-{{ p.descuento | number:'1.2-2' }}</td>
+        <td class="text-end fw-bold">{{ p.total | number:'1.2-2' }}</td>
+        <td>{{ p.formaPago }}</td>
+        <td>
+          <span class="badge" [ngClass]="{
+            'bg-secondary': p.estado === 'Pendiente',
+            'bg-success': p.estado === 'Completado',
+            'bg-danger': p.estado === 'Cancelado'
+          }">{{ p.estado }}</span>
+        </td>
+        <td class="text-center">
+          <a class="btn btn-sm btn-primary me-2" [routerLink]="['/pedidos/editar', p.pedidoId]">
+            <i class="bi bi-pencil-square"></i> Editar
+          </a>
+          <button class="btn btn-sm btn-danger" (click)="eliminar(p.pedidoId)">
+            <i class="bi bi-trash"></i> Eliminar
+          </button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>

@@ -1,0 +1,133 @@
+<div class="container mt-4">
+  <h2>Crear Pedido</h2>
+
+  <form [formGroup]="form" (ngSubmit)="onSubmit()">
+    <div class="row">
+      <!-- SELECT DE CLIENTE -->
+      <div class="col-md-4 mb-3">
+        <label class="form-label">Cliente <span class="text-danger">*</span></label>
+
+        <ng-container *ngIf="!cargandoClientes; else cargandoClientesTpl">
+          <select class="form-select" formControlName="clienteId"
+            [class.is-invalid]="form.get('clienteId')?.invalid && form.get('clienteId')?.touched" required>
+            <option [ngValue]="null" disabled>Seleccione un cliente...</option>
+            <option *ngFor="let c of clientes" [value]="c.clienteID">
+              {{ c.nombre }}
+            </option>
+          </select>
+          <div class="invalid-feedback" *ngIf="form.get('clienteId')?.invalid && form.get('clienteId')?.touched">
+            Debes seleccionar un cliente
+          </div>
+        </ng-container>
+
+        <ng-template #cargandoClientesTpl>
+          <div class="form-control" disabled>Cargando clientes...</div>
+        </ng-template>
+      </div>
+
+      <div class="col-md-4 mb-3">
+        <label class="form-label">Forma de Pago <span class="text-danger">*</span></label>
+        <select class="form-select" formControlName="formaPago">
+          <option *ngFor="let op of formaPagoOptions" [value]="op">{{ op }}</option>
+        </select>
+      </div>
+
+      <div class="col-md-4 mb-3">
+        <label class="form-label">Estado <span class="text-danger">*</span></label>
+        <select class="form-select" formControlName="estado">
+          <option *ngFor="let op of estadoOptions" [value]="op">{{ op }}</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- DETALLES DEL PEDIDO -->
+    <h5 class="mt-4">Detalles del Pedido</h5>
+    <div formArrayName="detalles" class="table-responsive">
+      <table class="table table-sm table-bordered align-middle">
+        <thead class="table-light">
+          <tr>
+            <th style="width: 20%">Producto</th>
+            <th style="width: 15%">Cantidad</th>
+            <th style="width: 20%">Precio Unitario</th>
+            <th style="width: 15%">Descuento</th>
+            <th style="width: 10%" class="text-center">IVA</th>
+            <th style="width: 10%" class="text-center">Acciones</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let det of detallesFA.controls; let i = index" [formGroupName]="i">
+            <td>
+              <ng-container *ngIf="!cargandoProductos; else cargandoProdTpl">
+                <select class="form-select form-select-sm" formControlName="productoId" (change)="onChangeProducto(i)">
+                  <option [ngValue]="null" disabled>Seleccione un producto...</option>
+                  <option *ngFor="let p of productos" [ngValue]="p.productoId">
+                    {{ p.nombre }}
+                  </option>
+                </select>
+              </ng-container>
+              <ng-template #cargandoProdTpl>
+                <div class="form-control form-control-sm" disabled>Cargando productos...</div>
+              </ng-template>
+            </td>
+            <td>
+              <input type="number" class="form-control form-control-sm" formControlName="cantidad" min="1" />
+            </td>
+            <td>
+              <input type="number" class="form-control form-control-sm" formControlName="precioUnitario" step="0.01"
+                min="0" />
+            </td>
+            <td>
+              <input type="number" class="form-control form-control-sm" formControlName="descuento" step="0.01"
+                min="0" />
+            </td>
+            <td class="text-center">
+              <input type="checkbox" class="form-check-input" formControlName="tieneIVA" />
+            </td>
+            <td class="text-center">
+              <button type="button" class="btn btn-outline-danger btn-sm" (click)="quitarDetalle(i)"
+                [disabled]="detallesFA.length === 1" title="Eliminar fila">
+                <i class="bi bi-x-circle"></i>
+              </button>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+
+      <button type="button" class="btn btn-outline-primary btn-sm" (click)="agregarDetalle()">
+        <i class="bi bi-plus-circle"></i> Agregar Detalle
+      </button>
+    </div>
+
+    <!-- RESUMEN DE TOTALES -->
+    <div class="card mt-4">
+      <div class="card-body">
+        <h6 class="card-title">Resumen</h6>
+        <div class="row">
+          <div class="col-md-3">
+            <strong>SubTotal:</strong> {{ calcularSubTotalesVista().subTotal | number:'1.2-2' }}
+          </div>
+          <div class="col-md-3">
+            <strong>IVA (15%):</strong> {{ calcularSubTotalesVista().iva | number:'1.2-2' }}
+          </div>
+          <div class="col-md-3">
+            <strong>Descuento:</strong> -{{ calcularSubTotalesVista().descuento | number:'1.2-2' }}
+          </div>
+          <div class="col-md-3">
+            <strong>Total:</strong> <span class="text-success fs-5">{{ calcularSubTotalesVista().total | number:'1.2-2'
+              }}</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- BOTONES DE ACCIÓN -->
+    <div class="mt-4 d-flex gap-2">
+      <button class="btn btn-success" type="submit" [disabled]="form.invalid">
+        <i class="bi bi-save"></i> Guardar Pedido
+      </button>
+      <a routerLink="/pedidos" class="btn btn-secondary">
+        <i class="bi bi-x-circle"></i> Cancelar
+      </a>
+    </div>
+  </form>
+</div>

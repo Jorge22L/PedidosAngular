@@ -6,6 +6,8 @@ import { CrearCliente } from './components/clientes/crear-cliente/crear-cliente'
 import { EditarCliente } from './components/clientes/editar-cliente/editar-cliente';
 import { CrearProducto } from './components/productos-component/crear-producto/crear-producto';
 import { EditarProducto } from './components/productos-component/editar-producto/editar-producto';
+import { Pedidos } from './components/pedidos/pedidos/pedidos';
+import { CrearPedido } from './components/pedidos/crear-pedido/crear-pedido';
 
 export const routes: Routes = [
     { path: '', redirectTo: 'login', pathMatch: 'full' },
@@ -16,5 +18,7 @@ export const routes: Routes = [
     { path: 'clientes/editar/:id', component: EditarCliente },
     { path: 'productos/crear', component: CrearProducto },
     { path: 'productos/editar/:id', component: EditarProducto },
+    { path: 'pedidos', component: Pedidos },
+    { path: 'pedidos/crear', component: CrearPedido },
     
 ];

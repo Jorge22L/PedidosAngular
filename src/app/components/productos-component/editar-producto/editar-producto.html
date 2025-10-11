@@ -1,0 +1,92 @@
+<div class="container mt-4">
+  <h2>Editar Producto</h2>
+
+  <div *ngIf="cargando" class="alert alert-info">
+    Cargando producto...
+  </div>
+
+  <form [formGroup]="form" (ngSubmit)="onSubmit()" *ngIf="!cargando">
+    <div class="mb-3">
+      <label for="nombre" class="form-label">Nombre <span class="text-danger">*</span></label>
+      <input 
+        type="text" 
+        id="nombre"
+        class="form-control" 
+        formControlName="nombre" 
+        [class.is-invalid]="form.get('nombre')?.invalid && form.get('nombre')?.touched"
+        required 
+      />
+      <div class="invalid-feedback" *ngIf="form.get('nombre')?.invalid && form.get('nombre')?.touched">
+        El nombre es requerido
+      </div>
+    </div>
+
+    <div class="mb-3">
+      <label for="codigo" class="form-label">Codigo</label>
+      <textarea 
+        id="codigo"
+        class="form-control" 
+        formControlName="codigo"
+        rows="3"
+      ></textarea>
+    </div>
+
+    <div class="row">
+      <div class="col-md-6 mb-3">
+        <label for="precioVenta" class="form-label">Precio <span class="text-danger">*</span></label>
+        <input 
+          type="number" 
+          id="precioVenta"
+          class="form-control" 
+          formControlName="precioVenta" 
+          step="0.01" 
+          min="0"
+          [class.is-invalid]="form.get('precioVenta')?.invalid && form.get('precioVenta')?.touched"
+        />
+        <div class="invalid-feedback" *ngIf="form.get('precioVenta')?.invalid && form.get('precioVenta')?.touched">
+          El precio debe ser mayor o igual a 0
+        </div>
+      </div>
+
+      <div class="col-md-6 mb-3">
+        <label for="existencias" class="form-label">Stock <span class="text-danger">*</span></label>
+        <input 
+          type="number" 
+          id="existencias"
+          class="form-control" 
+          formControlName="existencias" 
+          min="0"
+          [class.is-invalid]="form.get('existencias')?.invalid && form.get('existencias')?.touched"
+        />
+        <div class="invalid-feedback" *ngIf="form.get('existencias')?.invalid && form.get('existencias')?.touched">
+          El stock debe ser mayor o igual a 0
+        </div>
+      </div>
+    </div>
+
+    <div class="form-check mb-3">
+      <input 
+        class="form-check-input" 
+        type="checkbox" 
+        formControlName="tieneIVA" 
+        id="tieneIVACheck"
+      />
+      <label class="form-check-label" for="tieneIVACheck">
+        Producto con IVA
+      </label>
+    </div>
+
+    <div class="d-flex gap-2">
+      <button 
+        class="btn btn-primary" 
+        type="submit" 
+        [disabled]="form.invalid || cargando"
+      >
+        <i class="bi bi-save"></i> Actualizar Producto
+      </button>
+      <a class="btn btn-secondary" routerLink="/productos">
+        <i class="bi bi-x-circle"></i> Cancelar
+      </a>
+    </div>
+  </form>
+</div>

@@ -6,7 +6,7 @@ import { ActualizarClienteCommand, Cliente, ClienteDto, CrearClienteCommand } fr
 
 @Injectable({providedIn: 'root'})
 export class ClienteService {
-    private readonly API_URL = 'http://localhost:7106/api/Clientes'
+    private readonly API_URL = 'https://localhost:7106/api/Clientes'
 
     constructor(private http: HttpClient, private auth: AuthService) { }
 
@@ -29,5 +29,5 @@ export class ClienteService {
     eliminarCliente(id: number): Observable<boolean>{
         return this.http.delete<boolean>(`${this.API_URL}/${id}`)
     }
-    
+
 }

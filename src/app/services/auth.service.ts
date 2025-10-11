@@ -5,7 +5,7 @@ import { LoginDto, LoginResponse, RegisterDto, RegisterResponse } from '../model
 
 @Injectable({providedIn: 'root'})
 export class AuthService  {
-    private readonly API_URL = "http://localhost:7106/api"
+    private readonly API_URL = "https://localhost:7106/api"
     private readonly TOKEN_KEY = "auth_token"
 
     private isAuthtenticatedSubject = new BehaviorSubject<boolean>(this.hasToken())
@@ -55,5 +55,5 @@ export class AuthService  {
             'Content-Type' : "application/json"
         })
     }
-    
+
 }

@@ -1,1 +1,47 @@
-<p>productos-component works!</p>
+<div class="container mt-4">
+  <h2>Productos</h2>
+
+  <div class="d-flex justify-content-end mb-3">
+    <a routerLink="/productos/crear" class="btn btn-success">
+      <i class="bi bi-plus-circle"></i> Crear Producto
+    </a>
+  </div>
+
+  <div *ngIf="cargando" class="alert alert-info">Cargando...</div>
+
+  <table class="table table-striped align-middle" *ngIf="!cargando">
+    <thead class="table-dark">
+      <tr>
+        <th>ID</th>
+        <th>Codigo</th>
+        <th>Nombre</th>
+        <th class="text-end">Precio</th>
+        <th class="text-end">Existencias</th>
+        <th>TieneIVA</th>
+        <th class="text-center">Acciones</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let p of productos">
+        <td>{{ p.productoId }}</td>
+        <td>{{ p.codigo }}</td>
+        <td>{{ p.nombre }}</td>
+        <td class="text-end">{{ p.precioVenta | currency:'USD':'symbol' }}</td>
+        <td class="text-end">{{ p.existencias }}</td>
+        <td>
+          <span class="badge" [ngClass]="p.tieneIVA ? 'bg-success' : 'bg-secondary'">
+            {{ p.tieneIVA ? 'Sí' : 'No' }}
+          </span>
+        </td>
+        <td class="text-center">
+          <a class="btn btn-sm btn-primary me-2" [routerLink]="['/productos/editar', p.productoId]">
+            <i class="bi bi-pencil-square"></i> Editar
+          </a>
+          <button class="btn btn-sm btn-danger" (click)="eliminar(p.productoId)">
+            <i class="bi bi-trash"></i> Eliminar
+          </button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>
